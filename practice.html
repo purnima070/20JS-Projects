@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        
+    </style>
+</head>
+<body>
+    
+<!-- 
+    
+
+        function myFunction(){
+            console.log("Hello ! How are you??");
+            document.write("I am purnima Giri");
+        }
+        myFunction();
+        myFunction();
+        myFunction();
+
+        function inp(msg, n)
+        {
+            console.log(msg + n);
+        }
+        inp("I am learning JavaScript ", 100);
+
+
+        function sum (a, b) =>
+        {
+           return  a+b;
+             
+        }
+
+        let val= sum(3,4);
+        console.log(val);
+
+        function mul(q, w,e)
+        {
+            t = q*w*e;
+            return t;
+        }
+        let valw = mul(5,8,9);
+        console.log(valw);
+        
+
+        const multiply = (a,b) =>{
+            let result = a*b;
+            return result;
+        };
+
+    
+        
+
+        <script > 
+let number = [ 45, 89, 90];
+
+number.map((val) => {
+    console.log(val);
+});
+
+
+
+let nums = [2,3,4,5,6,7];
+nums.forEach((num) => {
+    console.log(num * num);
+});
+
+
+        let arr = ["Kathmandu", "Gorkha", "Tulsipur"];
+arr.forEach((val, idx, arr) => {
+    console.log(val.toUpperCase(), idx, arr);
+});
+
+     function count(a){
+        let count = 0;
+
+        
+        
+for(const char of a)
+{
+
+        if(char == "a" || 
+        char == "e" || 
+        char == "i"|| 
+        char == "o"|| 
+        char == "u")
+
+{
+    count++;
+}
+}
+console.log(count);
+    }
+    </script>
+    var company = [ "Bloomberg", "Microsoft", "Uber","Google","IBM","Netflix"];
+        
+         
+        company.slice(2);
+        company.splice(2, 1, "ola");
+        company.push("Nepal");
+        company.unshift("India");
+        console.log(company);
+    
+
+    <script>
+        
+        let khaana= 0;
+function cooking(){
+    if(khaana != 0){ 
+    console.log("Khana paakyo");
+
+    }else{
+        console.log("Khana paakeko xaina");
+    }
+}
+         
+cooking();
+
+function multiply(x,y){
+    console.log(x*y);
+}
+
+
+function even(){
+    let num = prompt( "Enter number");
+if(num % 2 == 0){
+    console.log("Number is even");
+
+}
+else{
+    console.log("Number is odd");
+}
+}
+
+even();
+
+function sum(x,y){
+    console.log(x+y);
+}
+
+sum(3,8);
+
+
+function voting(){
+    let age = prompt("Enter the age of people");
+    if(age< 20){
+        console.log("person is not eligible for voting");
+
+    }
+    else{
+        console.log("Person is eligible for voting");
+    }
+}
+voting();
+
+function largest(){
+    let a = prompt("Enter the value of x");
+    let b = prompt("Enter the value of x");
+    let c = prompt("Enter the value of x");
+    if(a > b && a> c){
+        console.log("a is largest number");
+    }
+    else if(b> c && b> a){
+         console.log("b is largest number");
+    }
+    else{
+         console.log("c is largest number");
+    }
+}
+largest();
+ 
+function countVowel(str){
+    let count = 0;
+    let vowels = "aeiouAEIOU";
+
+    for(let i = 0; i< str.length; i++){
+        if(vowels.includes(str[i])){
+            count++;
+        }
+    }
+    return count;
+
+}
+console.log(countVowel("Namaste"));
+
+
+
+let print = (str) => {
+    console.log("hello");
+}
+print();
+
+let mul = (a,b) =>{
+    console.log(a* b);
+}
+mul(5,8);
+
+    const countvowel = (str) =>{
+        let count = 0;
+        let vowels = "aeiouAEIOU";
+
+        for(let i = 0; i<str.length; i++)
+    {
+        if(vowels.includes(str[i]))
+    { 
+        count++;
+        }
+    }
+
+    return count;
+    
+    }
+    console.log(countvowel("Hello"));
+
+let arr = [1, 2,3,4,5,6];
+
+
+let ev  = arr.filter((val) =>{
+
+   return val%2 >= 2;
+    
+});
+console.log(ev);
+
+
+let arr1 = [ 2 , 5, 8, 3];
+ 
+
+let output = arr1.reduce((prev, curr) =>{
+     return  prev < curr ? prev:curr;
+});
+
+console.log(output);
+
+
+
+let mark = [ 20, 60,90,91,98,100];
+
+let higherMarks = marks.filter((val)=>{
+    return  val >= 90;
+});
+console.log(higherMarks);
+
+
+
+
+<script>
+
+
+
+let marks = prompt("Enter a numbe:");
+let n = Number(marks);
+let arra = [];
+
+for(let i = 1; i<= n ; i++){
+    arra.push(i);
+}
+let summarks = arra.reduce((prev, curr) =>{
+    return prev+ curr;
+});
+console.log("Sum", summarks);
+
+let productmarks = arra.reduce((prev, curr) =>{
+    return prev * curr;
+});
+console.log("Product",productmarks);
+-->
+
+<p id="number"> 5 </p>
+<button onclick="increase()" id ="plus">Plus</button>
+<button onclick="decrease()" id="minus">Minus</button>
+
+<script>
+    
+
+    function increase(){
+        let add = document.getElementById("plus");
+        add.style.backgroundColor = "green";
+        add.style.color= "white";
+
+        let num = document.getElementById("number");
+
+       let value = parseInt(num.innerText);
+
+        num.innerText = value + 1 ;
+
+       
+    }
+
+    function decrease(){
+        let num = document.getElementById("number");
+         let sub = document.getElementById("minus");
+        sub.style.backgroundColor = "red";
+        sub.style.color= "white";
+
+
+       let value = parseInt(num.innerText);
+        num.innerText = value - 1 ;
+
+       
+    }
+
+
+
+
+</script>
+
+
+
+
+
+    
+    
+    </script>
+</body>
+</html>

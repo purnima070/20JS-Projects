@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AgroConnect Nepal</title>
+    <link rel="stylesheet" href="copy.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <h2>🌱 AgroConnect</h2>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#farmers">Farmers</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-text">
+        <h1>Fresh Produce,<br>Direct from Farmers</h1>
+        <p>Connecting Farmers Directly to Consumers in Nepal 🇳🇵</p>
+        <button onclick="scrollToProducts()">Shop Now</button>
+    </div>
+</section>
+
+<!-- Products -->
+<section class="products" id="products">
+    <h2>Featured Products</h2>
+
+    <div class="product-grid">
+
+        <div class="card">
+            <img src="images/tomato.jpg">
+            <h3>Organic Tomato</h3>
+            <p>Rs. 120/kg</p>
+            <button onclick="addToCart('Tomato')">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="images/cucumber.jpg">
+            <h3>Fresh Cucumber</h3>
+            <p>Rs. 80/kg</p>
+            <button onclick="addToCart('Cucumber')">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="images/egg.jpg">
+            <h3>Farm Eggs</h3>
+            <p>Rs. 200/dozen</p>
+            <button onclick="addToCart('Eggs')">Add to Cart</button>
+        </div>
+
+        <div class="card">
+            <img src="images/cauliflower.jpg">
+            <h3>Cauliflower</h3>
+            <p>Rs. 100/kg</p>
+            <button onclick="addToCart('Cauliflower')">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- Farmers -->
+<section class="farmers" id="farmers">
+    <h2>Meet Our Farmers</h2>
+
+    <div class="farmer-grid">
+        <div class="farmer-card">
+            <img src="images/farmer.jpg">
+            <h3>Suresh Thapa</h3>
+            <p>Chitwan</p>
+        </div>
+
+        <div class="farmer-card">
+            <img src="images/farmer.jpg">
+            <h3>Anita Gurung</h3>
+            <p>Pokhara</p>
+        </div>
+
+        <div class="farmer-card">
+            <img src="images/farmer.jpg">
+            <h3>Ramesh Tamang</h3>
+            <p>Dhading</p>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <textarea placeholder="Message"></textarea>
+    <button onclick="sendMessage()">Send Message</button>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 AgroConnect Nepal | CSIT Project</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

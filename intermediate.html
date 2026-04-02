@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: white;
+            color: black;
+        }
+        .pink{
+            background-color: pink;
+            color: aqua;
+        }
+
+        .box{
+            height: 100px;
+            width: 100px;
+            background-color: white;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <h2 id="text" > Hello Javascript </h2>
+    <div class="box">Box1</div>
+<div class="box">Box2</div>
+
+<div class="box">Box3</div>
+
+    
+    <!--
+   1. <h1 id="text">7</h1>
+    <button onclick="Increase()">Add</button>
+    <button onclick="Decrease()">Sub</button>
+
+
+         
+        function Increase(){
+            let h1 = document.getElementById("text");
+            let value = parseInt(h1.innerText);
+            value++;
+            h1.innerText = value;
+        }
+
+        function Decrease(){
+            let h1 = document.getElementById("text");
+            let value = parseInt(h1.innerText);
+            value--;
+            h1.innerText = value;
+        }
+    
+
+   2.     <ul id="item"></ul>
+<button onclick="AddItem()">AddItem</button>
+    
+<script> 
+
+    
+        function AddItem(){
+
+            let values = prompt("Enter the item name");
+            
+if(!values) return;
+
+
+
+let ul=document.getElementById("item");
+let li = document.createElement("li");
+li.innerText= values;
+
+
+let button = document.createElement("button");
+button.innerText = "Delete";
+
+button.onclick = function(){
+    li.remove();
+}
+
+li.appendChild(button);
+ul.appendChild(li);
+
+
+        }
+
+        3.<h1>This is the heading part </h1>
+    <button onclick="toogleView()">Toogle</button>
+
+    function toogleView(){
+        
+        document.body.classList.toggle("pink");
+    }
+    
+    
+<script>
+    function countVowels(){
+        let value= prompt("enter the string to count");
+
+        if(!value) return; 
+
+        let count= 0;
+        let vowels= "aeiouAEIOU";
+            
+            for(let i=0; i< value.length; i++)
+        {
+            if(vowels.includes(value[i])){
+                count++;
+            }
+        }
+        alert("Number of vowels:"+ count);
+        }
+countVowels();
+
+    
+</script>
+-->
+
+<script>
+   let h1 = document.getElementById("text");
+h1.innerText = h1.innerText + " from Apna college";
+
+
+let boxes = document.getElementsByClassName("box");
+for(let i = 0; i < boxes.length; i++) {
+boxes[i].innerText +=  " I change";
+
+
+}
+
+let name = document.querySelector("h2");
+if(name){ 
+console.log(name.getAttribute("id"));
+}
+else{
+    console.log("No h1 element is present");
+}
+</script>
+</body>
+</html>

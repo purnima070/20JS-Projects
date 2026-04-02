@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      .done{
+        text-decoration: line-through;
+      }
+    </style>
+</head>
+<body>
+    
+   <h1>To Do App</h1>
+   <ul id="list"> </ul>
+<button id="addbtn"> Add Item </button>
+<!-- 
+   <script>
+    let btn = document.getElementById("addbtn");
+
+
+btn.addEventListener("click",()=> {
+   let value= prompt("Enter item");
+if(!value) return;
+
+
+
+let li = document.createElement("li");
+li.innerText = value + "";
+
+
+let dltbtn = document.createElement("button");
+dltbtn.innerText = "Delete";
+
+dltbtn.addEventListener("click", ()=>{
+    li.remove();
+});
+
+li.appendChild(dltbtn);
+document.getElementById("list").appendChild(li);
+});
+</script>
+-->
+
+<script>
+    let btnadd = document.getElementById("addbtn");
+    btnadd.addEventListener( "click", () => {
+        let value= prompt("Enter the value of item to add");
+        if(!value) {
+            alert("You need to enter task") ;
+            return;
+        }
+
+    let li = document.createElement("li");
+    li.innerText = value + "";
+
+
+    li.addEventListener("click", () => {
+        li.classList.toggle("done");
+    });
+    let dltbtn = document.createElement("button");
+    dltbtn.innerText= "Delete";
+
+    dltbtn.addEventListener("click", ()=>{ 
+        li.remove();
+
+    });
+    li.appendChild(dltbtn);
+
+document.getElementById("list").appendChild(li)
+});
+
+function toggle(){
+    li.classList.toggle("done");
+}
+
+</script>
+
+</body>
+</html>

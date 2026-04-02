@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notes App</title>
+
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 'Times New Roman', Times, serif;
+    box-sizing: border-box;
+}
+
+.container{
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #cf9aff, #9fc0ff);
+    color: #fff;
+    padding-top: 4%;
+    padding-left: 10%;
+}
+
+h1{
+    font-size: 45px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+button{
+    font-size: 18px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    background-color: rgb(164, 90, 233);
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover{
+    background-color: #cf9aff;
+    transition: 0.3s;
+}
+
+.input-box{
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    min-height: 150px;
+    background-color: #fff;
+    color: #333;
+    padding: 20px;
+    margin: 20px 0;
+    outline: none;
+    border-radius: 5px;
+}
+
+.input-box img{
+    width: 25px;
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1><img src="notes.png" width="40px"> Notes</h1>
+
+    <br><br>
+
+    <button class="btn">
+        <img src="edit.png" width="20px"> Create Notes
+    </button>
+
+    <div class="content"></div>
+</div>
+
+<script>
+
+const content = document.querySelector(".content");
+const createbtn = document.querySelector(".btn");
+
+// Create note
+createbtn.addEventListener("click", () => {
+    let inputBox = document.createElement("p");
+    let img = document.createElement("img");
+
+    inputBox.className = "input-box";
+    inputBox.setAttribute("contenteditable", "true");
+
+    img.src = "delete.png";
+
+    inputBox.appendChild(img);
+    content.appendChild(inputBox);
+});
+
+function updateStorage(){
+    localStorage.setItem("notes", notesContainer)
+}
+// Delete note (event delegation)
+content.addEventListener("click", function(e){
+    if(e.target.tagName === "IMG"){
+        e.target.parentElement.remove();
+    }
+});
+
+</script>
+
+</body>
+</html>

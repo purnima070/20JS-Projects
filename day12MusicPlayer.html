@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Player</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+}
+
+/* Container */
+.container{
+    width: 320px;
+    background: #fff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+/* Top */
+.main{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.main i{
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* Image */
+img{
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 6px solid #fff;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    animation: rotate 8s linear infinite;
+    animation-play-state: paused;
+}
+
+.playing img{
+    animation-play-state: running;
+}
+
+@keyframes rotate{
+    from{ transform: rotate(0deg); }
+    to{ transform: rotate(360deg); }
+}
+
+/* Text */
+.box{
+    text-align: center;
+}
+
+h1{
+    font-size: 20px;
+    margin-top: 15px;
+}
+
+p{
+    color: gray;
+    font-size: 14px;
+}
+
+/* Progress */
+#progress{
+    width: 100%;
+    margin: 20px 0;
+    cursor: pointer;
+}
+
+/* Controls */
+.controls{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.controls i{
+    font-size: 28px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.controls i:hover{
+    transform: scale(1.2);
+}
+
+.play{
+    font-size: 40px;
+    color: #ff4d6d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="player">
+    
+    <div class="main">
+        <i class="bi bi-chevron-left"></i>
+        <i class="bi bi-list"></i>
+    </div>
+
+    <div class="box">
+        <img src="468-thumbnail.png" id="cover">
+
+        <h1>Mero Hajura</h1>
+        <p>Swoopna Suman ft Radhika</p>
+
+        <audio id="song">
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+        </audio>
+
+        <input type="range" value="0" id="progress">
+
+        <div class="controls">
+            <i class="bi bi-skip-backward-circle"></i>
+            <i class="bi bi-play-circle-fill play" id="ctrlIcon"></i>
+            <i class="bi bi-skip-forward-circle"></i>
+        </div>
+    </div>
+
+</div>
+
+<script>
+let song = document.getElementById("song");
+let progress = document.getElementById("progress");
+let ctrlIcon = document.getElementById("ctrlIcon");
+let player = document.getElementById("player");
+
+/* Set max duration */
+song.onloadedmetadata = function(){
+    progress.max = song.duration;
+};
+
+/* Play / Pause */
+function playPause(){
+    if(song.paused){
+        song.play();
+        ctrlIcon.classList.remove("bi-play-circle-fill");
+        ctrlIcon.classList.add("bi-pause-circle-fill");
+        player.classList.add("playing");
+    } else{
+        song.pause();
+        ctrlIcon.classList.add("bi-play-circle-fill");
+        ctrlIcon.classList.remove("bi-pause-circle-fill");
+        player.classList.remove("playing");
+    }
+}
+
+/* Button click */
+ctrlIcon.onclick = playPause;
+
+/* Update progress */
+song.ontimeupdate = function(){
+    progress.value = song.currentTime;
+};
+
+/* Seek */
+progress.oninput = function(){
+    song.currentTime = progress.value;
+};
+
+/* Auto reset when finished */
+song.onended = function(){
+    ctrlIcon.classList.add("bi-play-circle-fill");
+    ctrlIcon.classList.remove("bi-pause-circle-fill");
+    player.classList.remove("playing");
+};
+</script>
+
+</body>
+</html>

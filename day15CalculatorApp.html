@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Age Calculator</title>
+
+<style>
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.main{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    color: white;
+    background-size: cover;
+    background-position: center;
+    background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url(background.png);
+}
+
+.container{
+    text-align: center;
+}
+
+h1{
+    font-size: 40px;
+}
+
+h2{
+    color: yellow;
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.box{
+    padding: 20px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+input{
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    margin-right: 10px;
+}
+
+button{
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    background: yellow;
+    color: black;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover{
+    background: orange;
+}
+
+.result{
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.error{
+    color: red;
+    margin-top: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main"> 
+    <div class="container">
+
+        <h1><b>JavaScript</b></h1>
+        <h2>Age Calculator</h2>
+
+        <div class="box">
+            <input type="date" id="dob">
+            <button onclick="calculateAge()">Calculate</button>
+
+            <div id="result" class="result"></div>
+            <div id="error" class="error"></div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+function calculateAge(){
+    const dob = document.getElementById("dob").value;
+    const result = document.getElementById("result");
+    const error = document.getElementById("error");
+
+    if(!dob){
+        error.innerText = "Please select your date of birth!";
+        result.innerText = "";
+        return;
+    }
+
+    const birthDate = new Date(dob);
+    const today = new Date();
+
+    if(birthDate > today){
+        error.innerText = "Future date is not allowed!";
+        result.innerText = "";
+        return;
+    }
+
+    error.innerText = "";
+
+    let years = today.getFullYear() - birthDate.getFullYear();
+    let months = today.getMonth() - birthDate.getMonth();
+    let days = today.getDate() - birthDate.getDate();
+
+    // Adjust if negative
+    if(days < 0){
+        months--;
+        const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+        days += lastMonth.getDate();
+    }
+
+    if(months < 0){
+        years--;
+        months += 12;
+    }
+
+    result.innerText = `You are ${years} Years, ${months} Months, ${days} Days old 🎉`;
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drag & Drop</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.container{
+    display:flex;
+    gap:40px;
+}
+
+.box{
+    width:200px;
+    height:250px;
+    border:2px dashed #fff;
+    border-radius:10px;
+    padding:10px;
+}
+
+.item{
+    background:#fff;
+    padding:10px;
+    margin:10px 0;
+    border-radius:5px;
+    cursor:grab;
+    text-align:center;
+    font-weight:bold;
+}
+
+/* Hover effect */
+.box.hover{
+    background: rgba(255,255,255,0.2);
+    border:2px solid yellow;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="box" id="left">
+        <div class="item" draggable="true">Item 1</div>
+        <div class="item" draggable="true">Item 2</div>
+        <div class="item" draggable="true">Item 3</div>
+    </div>
+
+    <div class="box" id="right"></div>
+
+</div>
+
+<script>
+
+const items = document.querySelectorAll(".item");
+const boxes = document.querySelectorAll(".box");
+
+let draggedItem = null;
+
+// When drag starts
+items.forEach(item => {
+    item.addEventListener("dragstart", function(){
+        draggedItem = item;
+    });
+});
+
+// Box events
+boxes.forEach(box => {
+
+    box.addEventListener("dragover", function(e){
+        e.preventDefault(); // allow drop
+        box.classList.add("hover");
+    });
+
+    box.addEventListener("dragleave", function(){
+        box.classList.remove("hover");
+    });
+
+    box.addEventListener("drop", function(){
+        box.appendChild(draggedItem);
+        box.classList.remove("hover");
+    });
+
+});
+
+</script>
+
+</body>
+</html>

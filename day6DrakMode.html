@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+
+    
+    <style>
+        body{
+    background: var(--primary-color);
+    color: var(--secondary-color);
+}
+        .navbar{
+            
+            display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--primary-color);
+    padding: 15px;
+        }
+
+ul a{
+text-decoration: none;
+color: #FF7A00;
+}
+li{
+    
+    list-style: none;
+    color: #0F172A;
+    font-size: larger;   
+}
+h1{
+font-size: 40px;
+}
+b {
+font-size: 40px;
+color: #FF7A00;
+}
+ul li{
+    justify-content: space-between;
+    
+}
+p{
+    font-size: 25px;
+}
+.profile{
+    
+    --primary-color : #000106;
+    height: 300px;
+    width: 700px;
+    padding-left:6%;
+    margin-top: 5%;
+}
+.photo{
+    
+   --primary-color : #000106;
+    text-align: right;
+    margin-top: 5%;
+}
+h3{
+    font-size: 30px;
+    color: #FF7A00;
+}
+#but{
+    margin-top: 7%;
+}
+button{
+    padding: 10px 18px;
+    border-radius: 999px;
+}
+button:hover{
+background-color: #7595cc;
+transition: 1s ease ;
+}
+.main
+{
+    justify-content: space-around;
+    display: flex;
+}
+.img{
+border-radius: 70%;
+    
+}
+.font{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5vh;
+    margin-top: 4%;
+    
+}
+.bi-google{
+    color: yellow;
+}
+.bi-facebook{
+    color: blue;
+}
+.bi-twitter{
+    color: rgb(87, 123, 105);
+}
+.bi-instagram{
+    color: rgb(207, 54, 166);
+}
+.bi-youtube{
+    color: red;
+}
+#icon{
+    width:30px ;
+    cursor: pointer;
+}
+:root{
+    --primary-color : #edf2fc;
+    --secondary-color:#212121;
+}
+.dark-theme{
+    --primary-color : #000106;
+    --secondary-color:#fff;
+
+}
+
+
+    </style>
+</head>
+<body>
+    
+    <div class="navbar">
+        <li class="nav"> <b>PurNima</b> </li>
+
+    <ul><a href="#">HOME</a></ul>
+    <ul><a href="#">ABOUT</a></ul>
+    <ul><a href="#">SERVICE</a></ul>
+    <ul><a href="#">PORTFOLIO</a></ul>
+    <ul><a href="#">HIRE ME</a></ul>
+    <img src="da.png" alt="photo" id="icon">
+    </div>
+
+
+<div class="main"> 
+    <div class="profile">
+<h1>I'm <b>Purnima</b> Giri </h1> 
+<p>This is my official portfolio website to showcase <br>my all works related to web development and UI design.</p>
+<h3>I love building interactive websites and learning new technologies.
+<br>Currently improving my skills in JavaScript and full-stack development.</h3>
+<button id="but">Download CV</button>
+    </div>
+
+    <div class="photo">
+<img class ="img"src ="WhatsApp Image 2025-04-02 at 21.10.43.jpeg" height="380px" width= " 300px" >
+
+<div class="font"> 
+    <button>Get Connect on</button>
+      <i class="bi bi-facebook"></i>
+<i class="bi bi-twitter"></i>
+<i class="bi bi-instagram"></i>
+<i class="bi bi-google"></i>
+<i class="bi bi-youtube"></i>
+</div>
+    </div>
+</div>
+   
+      <script>
+        var icon = document.getElementById("icon");
+
+        icon.onclick = function(){
+            document.body.classList.toggle("dark-theme");
+            if(document.body.classList.contains("dark-theme")){
+                icon.src = "da.png";
+            }
+            else{
+                icon.src = "bright.png";
+
+            }
+        }
+      </script>
+    
+</body>
+</html>

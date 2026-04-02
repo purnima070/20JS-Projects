@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+body{
+    background-color: #250057;
+}
+.inputb{
+    background: #fff;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 5px;
+    padding: 10px 20px;
+    margin: 300px auto;
+    display: flex;
+    align-items: center;
+
+}
+.inputb input{
+    width: 100%;
+    padding: 10px 0;
+    border: 0;
+    outline: 0;
+    font-size: 24px;
+    color: #fff;
+}
+
+#icon{
+    width: 30px;
+    cursor: pointer;
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="inputb">
+        <input type="password" placeholder="password" id="password">
+        <img src="da.png" id="icon">
+    </div>
+    
+    <script>
+        let icon = document.getElementById("icon");
+         let pass = document.getElementById("password");
+        
+
+         icon.onclick = function(){
+            if(password.type == "password")
+         {
+            password.type = "text";
+            icon.src= "da.png";
+         }
+         else{
+            password.type = "password";
+icon.src = "bright.png";
+         }
+         }
+    </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic Tac Toe</title>
+
+<style>
+body{
+    margin: 0;
+    text-align: center;
+    background-color: #2c2c2c;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* Center everything */
+.container{
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Game grid */
+.game{
+    height: 50vmin;
+    width: 50vmin;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5vmin;
+}
+
+/* Boxes */
+.box{
+    height: 14vmin;
+    width: 14vmin;
+    font-size: 6vmin;
+    border-radius: 0.8rem;
+    border: none;
+    cursor: pointer;
+    background-color: white;
+    color: #b0413a;
+    transition: 0.2s;
+}
+
+.box:hover{
+    background-color: #ddd;
+}
+
+/* Buttons */
+button{
+    font-size: 16px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Reset button below */
+#reset{
+    margin-top: 20px;
+}
+
+/* Message */
+.msgcontainer{
+    margin-bottom: 10px;
+}
+
+#msg{
+    font-size: 5vmin;
+    color: #ffffc7;
+}
+
+.hide{
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="msgcontainer hide">
+        <p id="msg"></p>
+        <button id="newBtn">New Game</button>
+    </div>
+
+    <h1>Tic Tac Toe</h1>
+
+    <div class="game">
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+        <button class="box"></button>
+    </div>
+
+    <button id="reset">Reset</button>
+
+</div>
+
+<script>
+
+let boxes = document.querySelectorAll(".box");
+let resetBtn = document.getElementById("reset");
+let newButton = document.getElementById("newBtn");
+let msgContainer = document.querySelector(".msgcontainer");
+let msg = document.getElementById("msg");
+
+let turnO = true; // O starts
+
+const winPatterns = [
+    [0,1,2],
+    [0,3,6],
+    [0,4,8],
+    [1,4,7],
+    [2,5,8],
+    [2,4,6],
+    [3,4,5],
+    [6,7,8],
+];
+
+// Reset Game
+const resetGame = () => {
+    turnO = true;
+    enableBoxes();
+    msgContainer.classList.add("hide");
+};
+
+// Click Event
+boxes.forEach((box) => {
+    box.addEventListener("click", () => {
+
+        if(turnO){
+            box.innerText = "O";
+            turnO = false;
+        } else {
+            box.innerText = "X";
+            turnO = true;
+        }
+
+        box.disabled = true;
+        checkWinner();
+    });
+});
+
+// Disable Boxes
+const disableBoxes = () => {
+    boxes.forEach(box => box.disabled = true);
+};
+
+// Enable Boxes
+const enableBoxes = () => {
+    boxes.forEach(box => {
+        box.disabled = false;
+        box.innerText = "";
+    });
+};
+
+// Show Winner
+const showWinner = (winner) => {
+    msg.innerText = `🎉 Winner is ${winner}`;
+    msgContainer.classList.remove("hide");
+    disableBoxes();
+};
+
+// Check Winner
+const checkWinner = () => {
+    for(let pattern of winPatterns){
+        let pos1 = boxes[pattern[0]].innerText;
+        let pos2 = boxes[pattern[1]].innerText;
+        let pos3 = boxes[pattern[2]].innerText;
+
+        if(pos1 !== "" && pos2 !== "" && pos3 !== ""){
+            if(pos1 === pos2 && pos2 === pos3){
+                showWinner(pos1);
+                return;
+            }
+        }
+    }
+};
+
+// Buttons
+newButton.addEventListener("click", resetGame);
+resetBtn.addEventListener("click", resetGame);
+
+</script>
+
+</body>
+</html>
